@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visor — App Portfolio HUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="logo">🛡️ Visor</h1>
+        <div class="portfolio-overview">
+          <div class="ovl">Apps: <strong id="apps-count">0</strong></div>
+          <div class="ovl">Online: <strong id="online-count">0</strong></div>
+          <div class="ovl">Net Profit: <strong id="net-profit">$0</strong></div>
+          <div class="ovl">Total Costs: <strong id="total-costs">$0</strong></div>
+          <div class="ovl highlight">Top: <strong id="top-performer">—</strong></div>
+        </div>
+        <div class="header-actions">
+          <button class="btn primary" id="add-app-btn">+ Add New App</button>
+          <button class="btn" id="export-apps-btn">Export JSON</button>
+          <button class="btn" id="import-apps-btn">Import JSON</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="alerts" id="alerts"></section>
+
+      <section class="app-grid" id="app-grid"></section>
+    </main>
+
+    <footer class="site-footer container">
+      <p>Visor — build fast, monitor smart. MVP prototype.</p>
+    </footer>
+    <div class="modal-backdrop" id="add-app-modal" hidden>
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Add New App</h3>
+          <button class="icon-btn" id="close-add-app" aria-label="Close">✕</button>
+        </div>
+        <form id="add-app-form" class="modal-body">
+          <div class="field">
+            <label for="app-name">Name</label>
+            <input id="app-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="app-url">URL</label>
+            <input id="app-url" name="url" type="url" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="app-desc">Description</label>
+            <input id="app-desc" name="description" type="text" />
+          </div>
+          <div class="field">
+            <label for="app-status">Status</label>
+            <select id="app-status" name="status">
+              <option value="live">Live</option>
+              <option value="issues">Issues</option>
+              <option value="down">Down</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Base Stacks</label>
+            <div id="stack-checkboxes" class="stack-list"></div>
+          </div>
+          <div class="field">
+            <label>Stack Configuration</label>
+            <div id="stack-config-fields" class="config-list"></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn" id="cancel-add-app">Cancel</button>
+            <button type="submit" class="btn primary">Create App</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="details-modal" hidden>
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="details-title">App Details</h3>
+          <button class="icon-btn" id="close-details" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="details-body"></div>
+        <div class="modal-actions" style="padding:0 14px 14px 14px;">
+          <button class="btn" id="delete-app">Delete App</button>
+          <button class="btn primary" id="close-details-bottom">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="edit-links-modal" hidden>
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Edit Links</h3>
+          <button class="icon-btn" id="close-edit-links" aria-label="Close">✕</button>
+        </div>
+        <form id="edit-links-form" class="modal-body">
+          <div id="links-list" class="links-list"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn" id="add-link-row">+ Add Link</button>
+            <button type="button" class="btn" id="cancel-edit-links">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="./script.js"></script>
+  </body>
+  </html>
+
+

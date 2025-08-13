@@ -1,0 +1,83 @@
+{
+  "hosting_stacks": {
+    "vercel": {
+      "id": "vercel-stack",
+      "name": "Vercel Hosting",
+      "icon": "▲",
+      "links": {
+        "dashboard": "https://vercel.com/dashboard",
+        "usage": "https://vercel.com/dashboard/usage",
+        "domains": "https://vercel.com/dashboard/domains",
+        "project": "https://vercel.com/dashboard/projects/{{project_name}}",
+        "project_analytics": "https://vercel.com/analytics/{{project_name}}"
+      },
+      "auth_needed": true,
+      "cost_tracking": true
+    },
+    "netlify": {
+      "id": "netlify-stack",
+      "name": "Netlify Hosting",
+      "icon": "🔷",
+      "links": {
+        "dashboard": "https://app.netlify.com",
+        "analytics": "https://app.netlify.com/analytics",
+        "forms": "https://app.netlify.com/forms",
+        "functions": "https://app.netlify.com/functions"
+      }
+    }
+  },
+  "api_stacks": {
+    "openai": {
+      "id": "openai-stack",
+      "name": "OpenAI API",
+      "icon": "🤖",
+      "links": {
+        "usage": "https://platform.openai.com/usage",
+        "api_keys": "https://platform.openai.com/api-keys",
+        "playground": "https://platform.openai.com/playground",
+        "billing": "https://platform.openai.com/account/billing"
+      },
+      "cost_tracking": true
+    }
+  },
+  "analytics_stacks": {
+    "google": {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "icon": "📊",
+      "links": {
+        "analytics": "https://analytics.google.com",
+        "search_console": "https://search.google.com/search-console",
+        "adsense": "https://www.google.com/adsense"
+      }
+    }
+  },
+  "social_stacks": {
+    "creator_pack": {
+      "id": "creator-social",
+      "name": "Creator Social Pack",
+      "icon": "📱",
+      "links": {
+        "twitter": "https://twitter.com/",
+        "instagram": "https://instagram.com/",
+        "tiktok": "https://tiktok.com/@",
+        "youtube": "https://youtube.com/channel/"
+      },
+      "requires_handles": true
+    }
+  },
+  "dev_stacks": {
+    "github": {
+      "id": "github-repo",
+      "name": "GitHub Repository",
+      "icon": "",
+      "links": {
+        "repo": "https://github.com/{{org}}/{{repo}}",
+        "issues": "https://github.com/{{org}}/{{repo}}/issues",
+        "actions": "https://github.com/{{org}}/{{repo}}/actions"
+      }
+    }
+  }
+}
+
+

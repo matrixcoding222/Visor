@@ -1,0 +1,37 @@
+[
+  {
+    "app_id": "todo-premium",
+    "name": "Todo Premium",
+    "url": "https://todopremium.app",
+    "description": "AI-assisted productivity for power users",
+    "status": "live",
+    "base_stacks": ["vercel-stack", "openai-stack", "google-analytics", "github-repo"],
+    "stack_customization": {
+      "github-repo": {"org": "example", "repo": "todo-premium"}
+    },
+    "custom_links": {
+      "api_docs": {"name": "API Docs", "url": "https://docs.todopremium.app", "icon": "📚"},
+      "support": {"name": "Support", "url": "https://support.todopremium.app", "icon": "🎫"}
+    },
+    "financial": {"revenue": "$3,200", "costs": "$520", "profit": "$2,680", "trend": {"dir": "up", "label": "↑ 23% this month"}},
+    "metrics": {"users_today": 1024, "uptime": 99.96, "api_calls": 68431, "load_time": 1.2},
+    "social": {"twitter": 12300, "instagram": 8900, "youtube": 2100}
+  },
+  {
+    "app_id": "weather-pro",
+    "name": "Weather Pro",
+    "url": "https://weatherpro.app",
+    "description": "AI predictions for hyperlocal weather",
+    "status": "issues",
+    "base_stacks": ["vercel-stack", "openai-stack", "google-analytics"],
+    "custom_links": {
+      "status": {"name": "Status Page", "url": "https://status.weatherpro.app", "icon": "📄"},
+      "docs": {"name": "Docs", "url": "https://docs.weatherpro.app", "icon": "📚"}
+    },
+    "financial": {"revenue": "$980", "costs": "$410", "profit": "$570", "trend": {"dir": "down", "label": "↓ 7% this month"}},
+    "metrics": {"users_today": 312, "uptime": 99.2, "api_calls": 12884, "load_time": 1.6},
+    "social": {"twitter": 3200, "instagram": 2000, "youtube": 420}
+  }
+]
+
+
