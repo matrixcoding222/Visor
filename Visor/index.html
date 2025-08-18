@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Visor - Your App Portfolio HUD. Monitor multiple apps in one view with smart linking system." />
+    <meta name="keywords" content="app portfolio, dashboard, monitoring, developer tools" />
+    <meta name="author" content="matrixcoding222" />
     <title>Visor — App Portfolio HUD</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,6 +41,8 @@
     <footer class="site-footer container">
       <p>Visor — build fast, monitor smart. MVP prototype.</p>
     </footer>
+
+    <!-- Add New App Modal -->
     <div class="modal-backdrop" id="add-app-modal" hidden>
       <div class="modal">
         <div class="modal-header">
@@ -79,6 +85,8 @@
         </form>
       </div>
     </div>
+
+    <!-- App Details Modal -->
     <div class="modal-backdrop" id="details-modal" hidden>
       <div class="modal">
         <div class="modal-header">
@@ -92,6 +100,8 @@
         </div>
       </div>
     </div>
+
+    <!-- Edit Links Modal -->
     <div class="modal-backdrop" id="edit-links-modal" hidden>
       <div class="modal">
         <div class="modal-header">
@@ -108,8 +118,9 @@
         </form>
       </div>
     </div>
+
     <script type="module" src="./script.js"></script>
   </body>
-  </html>
+</html>
 
 

@@ -348,8 +348,8 @@ function wireAddAppModal(stacks, getApps, setApps, render){
   });
   closeBtns.forEach(btn=> btn && btn.addEventListener('click', ()=>{ modal.hidden = true; }));
   modal.addEventListener('click', (e)=>{ if(e.target === modal){ modal.hidden = true; }});
-  document.addEventListener('keydown', (e)=>{ if(!modal.hidden && e.key === 'Escape'){ modal.hidden = true; }});
   document.getElementById('stack-checkboxes')?.addEventListener('change', ()=> renderConfigFields(stacks));
+  document.addEventListener('keydown', (e)=>{ if(!modal.hidden && e.key === 'Escape'){ modal.hidden = true; }});
 
   form.addEventListener('submit', (e)=>{
     e.preventDefault();
@@ -526,6 +526,21 @@ function openEditLinks(app, getApps, setApps, render){
   modal.addEventListener('click', (e)=>{ if(e.target===modal) close(); }, {once:true});
 }
 
+function showWelcomeMessage(){
+  const alerts = document.getElementById('alerts');
+  if(!alerts) return;
+  
+  const welcome = document.createElement('span');
+  welcome.className = 'alert good';
+  welcome.innerHTML = '🎉 Welcome to Visor! Your app portfolio dashboard is ready. Click "+ Add New App" to get started.';
+  alerts.appendChild(welcome);
+  
+  // Auto-remove after 10 seconds
+  setTimeout(() => {
+    if(welcome.parentNode) welcome.remove();
+  }, 10000);
+}
+
 async function main(){
   try{
     const isFile = location.protocol === 'file:';
@@ -550,7 +565,21 @@ async function main(){
       if(!arr || arr.length === 0){
         const empty = document.createElement('article');
         empty.className = 'app-card';
-        empty.innerHTML = `<header class="app-header"><div class="app-id"><div class="app-logo">+</div><div class="app-titles"><h2 class="app-name">No apps yet</h2><p class="app-tag">Click “Add New App” to create your first app</p></div></div></header>`;
+        empty.innerHTML = `
+          <header class="app-header">
+            <div class="app-id">
+              <div class="app-logo">+</div>
+              <div class="app-titles">
+                <h2 class="app-name">Welcome to Visor!</h2>
+                <p class="app-tag">Your app portfolio command center is ready</p>
+              </div>
+            </div>
+          </header>
+          <div style="text-align:center; padding:20px;">
+            <p style="color:var(--muted); margin-bottom:16px;">No apps yet. Start building your portfolio:</p>
+            <button class="btn primary" onclick="document.getElementById('add-app-btn').click()">+ Add Your First App</button>
+          </div>
+        `;
         grid.appendChild(empty);
       } else {
         for(const app of arr){ grid.appendChild(buildCard(app, stacksById)); }
@@ -563,6 +592,11 @@ async function main(){
     wireAddAppModal(stacks, ()=>state, (arr)=>{ setStoredApps(arr); }, (arr)=>{ render(arr); });
     wireExportImport(()=>state, (arr)=>{ setStoredApps(arr); }, (arr)=>{ render(arr); });
     wireCardActions(()=>state, (arr)=>{ setStoredApps(arr); }, (arr)=>{ render(arr); });
+    
+    // Show welcome message for new users
+    if(!getStoredApps() && initial.length === 0) {
+      showWelcomeMessage();
+    }
   }catch(e){
     console.error(e);
     // As a last resort, try fallbacks
